@@ -356,11 +356,11 @@ switch (state) {
                     if (gamepad_button_check_pressed(_pad, global.controls_buttons[i])) { _wrong = true; break; }
                 }
             }
-            if (_wrong || finale_time >= finale_qte_window) {
+            if (!global.god_mode && (_wrong || finale_time >= finale_qte_window)) {
                 if (instance_exists(oPlayer)) oPlayer.hp = 0;
                 finale_stage = "defeat";
                 finale_time = 0;
-            } else if (_right) {
+            } else if (_right || global.god_mode) {
                 finale_track = variable_global_exists("cagliostro_music") ? global.cagliostro_music : -1;
                 if (!audio_is_playing(finale_track)) {
                     finale_track = audio_play_sound(snd_cagliostro_tema, 2, true);

@@ -29,7 +29,7 @@ if (screen_needs_fix()) {
 window_apply_pending();
 
 // ENTER pausa somente durante gameplay livre.
-if (controls_read(Bind.pause, _pad)
+if (instance_exists(oPlayer)
 && !(instance_exists(oCagliostro) && oCagliostro.state == "dying")
 && !instance_exists(oBossBriefing)
 && !instance_exists(oPauseMenu)
@@ -38,5 +38,13 @@ if (controls_read(Bind.pause, _pad)
 && !instance_exists(oCagliostroCutscene)
 && !instance_exists(oStageTransition)
 && !instance_exists(oPhase2Landing)) {
-    instance_create_depth(0, 0, -10000, oPauseMenu);
+    var _dir = pad_directions(_pad);
+    if (!global.god_mode && cheat_step(god_sequence, _dir, _pad)) {
+        global.god_mode = true;
+    } else if (controls_read(Bind.pause, _pad)) {
+        cheat_history = [];
+        instance_create_depth(0, 0, -10000, oPauseMenu);
+    }
+} else {
+    cheat_history = [];
 }

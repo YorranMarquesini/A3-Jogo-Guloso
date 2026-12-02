@@ -7,13 +7,13 @@ function scr_try_hit_enemy(_x, _y, _weapon_type, _is_heavy) {
     var _did_damage = false;
 
     with (_hit) {
-        if (invuln_timer <= 0 && hittable) {
+        if (hittable && (global.god_mode || invuln_timer <= 0)) {
             _did_damage = true;
 
             var _dmg = scr_get_weapon_damage(_weapon_type, material);
             if (_is_heavy) _dmg *= 2;
 
-            hp -= _dmg;
+            hp = global.god_mode ? 0 : hp - _dmg;
             invuln_timer = invuln_time;
             hit_flash_timer = 8;
 
@@ -31,13 +31,13 @@ function scr_try_hit_enemy(_x, _y, _weapon_type, _is_heavy) {
             }
 
             if (hp <= 0) {
-                if (phase == 1 && state != "transforming") {
+                if (!global.god_mode && phase == 1 && state != "transforming") {
                     state = "transforming";
                     transform_timer = transform_duration;
                     if (instance_exists(oCameraController_boss)) {
                         oCameraController_boss.shake_amount = 10;
                     }
-                } else if (phase == 2 && state != "dying") {
+                } else if ((global.god_mode || phase == 2) && state != "dying") {
                     state = "dying";
                     hittable = false;
                     death_timer = death_duration;

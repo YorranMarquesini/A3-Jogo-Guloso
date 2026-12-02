@@ -33,9 +33,12 @@ function scr_reiniciar_fase() {
     // room_restart() lá embaixo recria todos, cheios de vida.
 
     // ---- o que a gente zera na mão ----
-    // Na exploracao, coracoes extras pertencem a tentativa daquela fase.
-    // Na arena, eles ja foram conquistados e precisam sobreviver ao retry.
-    if (!_retry_de_chefe) global.bonus_hearts = 0;
+    // O retry perde apenas a recompensa da exploração atual.
+    if (!_retry_de_chefe) {
+        var _coracao_fase1 = room == Fase2 && variable_global_exists("fase1_collectibles_complete")
+            && global.fase1_collectibles_complete;
+        global.bonus_hearts = _coracao_fase1 ? 1 : 0;
+    }
 
     // se a barra de poluição existir nesta branch, volta cheia
     if (variable_global_exists("pollution_pct")) {
@@ -95,4 +98,8 @@ function scr_voltar_ao_menu() {
 
     instance_activate_all();
     room_goto(rm_menu);
+}
+
+function dev_cena_em_exibicao() {
+    return variable_global_exists("dev_cena") && global.dev_cena >= 0;
 }

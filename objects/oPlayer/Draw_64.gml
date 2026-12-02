@@ -29,6 +29,8 @@ var _heart_spacing = 36;
 var _heart_x = 20;
 var _heart_y = 20;
 
+if (global.god_mode) draw_text(_heart_x + max_hp * _heart_spacing + 8, _heart_y, "GOD MODE");
+
 for (var _i = 0; _i < max_hp; _i++) {
     var _hx = _heart_x + (_i * _heart_spacing);
 

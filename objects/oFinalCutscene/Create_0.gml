@@ -36,5 +36,5 @@ final_voice_duck_until = -1;
 function finish_final_cutscene() {
     if (finished) return;
     finished = true;
-    room_goto(FinalCredits);
+    room_goto(dev_cena_em_exibicao() ? rm_menu : FinalCredits);
 }

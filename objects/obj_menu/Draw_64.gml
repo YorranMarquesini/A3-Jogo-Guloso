@@ -103,7 +103,7 @@ draw_text(_tx, _ty + 153, "A NATUREZA VAI DESPERTAR");
 
 // Placas entalhadas, com cantos em blocos e musgo quebrado.
 var _menu_x = _gui_w * 0.185;
-var _menu_y = _gui_h * 0.605;
+var _menu_y = min(_gui_h * 0.605, _gui_h * 0.90 - (total_opcoes - 1) * max(50, _gui_h * 0.072));
 var _espaco = max(50, _gui_h * 0.072);
 var _wood_dark = make_color_rgb(26, 29, 24);
 var _wood = make_color_rgb(55, 55, 42);

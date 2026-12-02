@@ -42,5 +42,5 @@ voice_ducking = false;
 function finish_intro() {
     if (finished) return;
     finished = true;
-    room_goto(Tutoras);
+    room_goto(dev_cena_em_exibicao() ? rm_menu : Tutoras);
 }

@@ -1,5 +1,4 @@
 if (bindings_open) { controls_editor_draw(); exit; }
-if (pause_exit != 0) exit;
 
 var _w = display_get_gui_width();
 var _h = display_get_gui_height();

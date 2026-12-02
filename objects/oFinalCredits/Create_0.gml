@@ -23,5 +23,6 @@ audio_sound_gain(music_handle, 0.62, 700);
 function finish_credits() {
     if (finished) return;
     finished = true;
-    room_goto(rm_menu);
+    if (dev_cena_em_exibicao()) room_goto(rm_menu);
+    else scr_voltar_ao_menu();
 }

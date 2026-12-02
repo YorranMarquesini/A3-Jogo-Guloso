@@ -3,6 +3,10 @@
 //  A resolução lógica vive em scr_config (BASE_WIDTH / BASE_HEIGHT).
 // ============================================================
 
+if (!variable_global_exists("god_mode")) global.god_mode = false;
+cheat_history = [];
+god_sequence = [Bind.left, Bind.right, Bind.left, Bind.right, Bind.up, Bind.down, Bind.pause];
+
 fullscreen_key = vk_f11;
 
 // Trava a tela interna na resolução base.

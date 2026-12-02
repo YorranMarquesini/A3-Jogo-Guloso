@@ -258,3 +258,32 @@ function controls_editor_draw() {
     draw_set_halign(fa_left); draw_set_valign(fa_top);
 }
 
+
+// Mantém as últimas entradas para reconhecer também prefixos sobrepostos.
+function cheat_step(_sequence, _dir, _pad) {
+    var _action = -1;
+    if (_dir.press_x != 0) _action = _dir.press_x < 0 ? Bind.left : Bind.right;
+    if (_dir.press_y != 0) {
+        if (_action != -1) { cheat_history = []; return false; }
+        _action = _dir.press_y < 0 ? Bind.up : Bind.down;
+    }
+    for (var i = Bind.jump; i <= Bind.pause; i++) {
+        if (!controls_read(i, _pad)) continue;
+        if (_action != -1) { cheat_history = []; return false; }
+        _action = i;
+    }
+    if (_action == -1) return false;
+    array_push(cheat_history, _action);
+    // Descarta o começo até sobrar um prefixo válido (inclusive vazio).
+    while (array_length(cheat_history) > 0) {
+        var _matches = true;
+        for (var j = 0; j < array_length(cheat_history); j++) {
+            if (cheat_history[j] != _sequence[j]) { _matches = false; break; }
+        }
+        if (_matches) break;
+        array_delete(cheat_history, 0, 1);
+    }
+    if (array_length(cheat_history) < array_length(_sequence)) return false;
+    cheat_history = [];
+    return true;
+}

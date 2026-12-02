@@ -1,5 +1,5 @@
 function scr_damage_player(_amount, _source_x) {
-    if (!instance_exists(oPlayer)) return;
+    if (global.god_mode || !instance_exists(oPlayer)) return;
     if (instance_exists(oCagliostro) && oCagliostro.state == "dying") return;
 
     with (oPlayer) {

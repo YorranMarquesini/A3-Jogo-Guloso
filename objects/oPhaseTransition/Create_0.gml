@@ -20,6 +20,10 @@ transition_voice_duck_until = -1;
 function finish_transition() {
     if (finished) return;
     finished = true;
+    if (dev_cena_em_exibicao()) {
+        room_goto(rm_menu);
+        return;
+    }
     global.fase2_landing_pending = true;
     global.player_cutscene_locked = true;
     room_goto(Fase2);

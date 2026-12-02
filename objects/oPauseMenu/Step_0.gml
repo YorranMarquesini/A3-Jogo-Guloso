@@ -2,10 +2,10 @@ var _pad = scr_gamepad_slot();
 var _pad_dir = pad_directions(_pad);
 if (bindings_open) { controls_editor_step(_pad, _pad_dir); exit; }
 
-// A reativacao so e concluida ao fim do evento que a solicitou.
+// Retoma no Step seguinte para o End Step do controlador não reutilizar o toque.
 if (pause_exit != 0) {
-    if (controls_read(Bind.pause, _pad, BindState.held) || controls_read(Bind.confirm, _pad, BindState.held) || controls_read(Bind.back, _pad, BindState.held)) exit;
     if (pause_exit == 2) scr_voltar_ao_menu();
+    else instance_activate_all();
     instance_destroy();
     exit;
 }
@@ -14,11 +14,10 @@ window_apply_pending();
 fade = min(1, fade + 0.1);
 ui_time += 0.055;
 
-if (atraso > 0) {
-    atraso--;
+if (pagina == 0 && controls_read(Bind.pause, _pad) && !controls_read(Bind.confirm, _pad)) {
+    pause_close(1);
     exit;
 }
-
 var _up = (_pad_dir.press_y < 0);
 var _down = (_pad_dir.press_y > 0);
 var _left = (_pad_dir.dx < 0);

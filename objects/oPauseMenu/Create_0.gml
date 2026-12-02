@@ -10,7 +10,6 @@ instance_deactivate_all(true);
 
 pagina = 0; // 0 menu principal, 1 opcoes
 opcao = 0;
-atraso = 12;
 fade = 0;
 ui_time = 0;
 volume_level = round(audio_get_master_gain(0) * 100);
@@ -27,5 +26,4 @@ for (var _r = 0; _r < array_length(lista_resolucoes); _r++) {
 
 function pause_close(_destination) {
     pause_exit = _destination;
-    instance_activate_all();
 }
